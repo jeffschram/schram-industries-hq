@@ -1,0 +1,125 @@
+import { useState } from "react";
+import { useMutation } from "convex/react";
+import { api } from "../../convex/_generated/api";
+import { Id } from "../../convex/_generated/dataModel";
+import { toast } from "sonner";
+
+interface CreateProjectModalProps {
+  companyId: Id<"companies">;
+  accentColor: string;
+  onClose: () => void;
+}
+
+export function CreateProjectModal({ companyId, accentColor, onClose }: CreateProjectModalProps) {
+  const [name, setName] = useState("");
+  const [url, setUrl] = useState("");
+  const [description, setDescription] = useState("");
+  const [goals, setGoals] = useState<string[]>([""]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const createProject = useMutation(api.projects.create);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !description.trim()) return;
+
+    setIsSubmitting(true);
+    try {
+      const filteredGoals = goals.filter((goal) => goal.trim() !== "");
+      await createProject({
+        name: name.trim(),
+        url: url.trim() || undefined,
+        description: description.trim(),
+        goals: filteredGoals,
+        companyId,
+      });
+      toast.success("Project created successfully!");
+      onClose();
+    } catch {
+      toast.error("Failed to create project");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const addGoal = () => setGoals([...goals, ""]);
+
+  const updateGoal = (index: number, value: string) => {
+    const newGoals = [...goals];
+    newGoals[index] = value;
+    setGoals(newGoals);
+  };
+
+  const removeGoal = (index: number) => {
+    setGoals(goals.filter((_, i) => i !== index));
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+      <div className="panel w-full max-w-md p-6" style={{ borderColor: `${accentColor}aa` }}>
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="text-xl font-semibold text-neutral-100">Create New Project</h2>
+          <button onClick={onClose} className="btn-ghost p-1">
+            ✕
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="mb-2 block text-sm font-medium text-neutral-300">Project Name *</label>
+            <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="auth-input-field" placeholder="e.g., Website Redesign" required />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium text-neutral-300">Project URL</label>
+            <input type="url" value={url} onChange={(e) => setUrl(e.target.value)} className="auth-input-field" placeholder="https://project.example.com" />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium text-neutral-300">Description *</label>
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              className="auth-input-field h-24 resize-none"
+              placeholder="Brief description of the project..."
+              required
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium text-neutral-300">Goals</label>
+            <div className="space-y-2">
+              {goals.map((goal, index) => (
+                <div key={index} className="flex space-x-2">
+                  <input type="text" value={goal} onChange={(e) => updateGoal(index, e.target.value)} className="auth-input-field flex-1" placeholder="Enter a goal..." />
+                  {goals.length > 1 && (
+                    <button type="button" onClick={() => removeGoal(index)} className="btn-ghost px-2 text-neutral-500 hover:text-red-300">
+                      ✕
+                    </button>
+                  )}
+                </div>
+              ))}
+              <button type="button" onClick={addGoal} className="meta text-xs uppercase tracking-wide text-neutral-200 hover:text-white">
+                + Add Goal
+              </button>
+            </div>
+          </div>
+
+          <div className="flex space-x-3 pt-4">
+            <button type="button" onClick={onClose} className="btn-ghost flex-1 justify-center border border-neutral-700 py-2.5">
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={isSubmitting || !name.trim() || !description.trim()}
+              className="btn-primary flex-1 justify-center disabled:cursor-not-allowed disabled:opacity-50"
+              style={{ backgroundColor: accentColor, color: "#ffffff" }}
+            >
+              {isSubmitting ? "Creating..." : "Create Project"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
