@@ -7,6 +7,7 @@ interface Company {
   url?: string;
   description: string;
   goals: string[];
+  accentColor?: string;
   _creationTime: number;
 }
 
@@ -44,7 +45,7 @@ export function CompanyList({ companies, onSelectCompany, onCreateCompany }: Com
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {companies.map((company) => {
-            const accentColor = getCompanyAccent(String(company._id));
+            const accentColor = getCompanyAccent(String(company._id), company.accentColor);
 
             return (
               <div

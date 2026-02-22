@@ -1,27 +1,12 @@
 import { Authenticated, Unauthenticated, useQuery } from "convex/react";
 import { api } from "../convex/_generated/api";
 import { CustomSignIn } from "./components/CustomSignIn";
-import { SignOutButton } from "./SignOutButton";
 import { Toaster } from "sonner";
 import { Dashboard } from "./components/Dashboard";
 
 export default function App() {
   return (
     <div className="min-h-screen text-neutral-100">
-      <header className="sticky top-0 z-50 border-b border-neutral-800/90 bg-black/70 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <div className="flex items-center space-x-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-neutral-600 bg-neutral-900">
-              <span className="meta text-xs font-semibold text-neutral-200">SI</span>
-            </div>
-            <h1 className="text-xl font-semibold tracking-tight text-neutral-100">Schram Industries HQ</h1>
-          </div>
-          <Authenticated>
-            <SignOutButton />
-          </Authenticated>
-        </div>
-      </header>
-
       <main className="flex-1">
         <Content />
       </main>

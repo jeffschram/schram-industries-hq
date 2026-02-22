@@ -3,7 +3,10 @@ import { Id } from "../../convex/_generated/dataModel";
 interface Company {
   _id: Id<"companies">;
   name: string;
+  url?: string;
   description: string;
+  goals: string[];
+  accentColor?: string;
 }
 
 interface Project {
@@ -21,27 +24,30 @@ interface ProjectListProps {
   accentColor: string;
   onSelectProject: (id: Id<"projects">) => void;
   onCreateProject: () => void;
+  onEditCompany: () => void;
   onBack: () => void;
 }
 
-export function ProjectList({ projects, company, accentColor, onSelectProject, onCreateProject, onBack }: ProjectListProps) {
-
+export function ProjectList({ projects, company, accentColor, onSelectProject, onCreateProject, onEditCompany }: ProjectListProps) {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center space-x-4">
-          <button onClick={onBack} className="btn-ghost">
-            ← Back
-          </button>
           <div>
             <h2 className="text-3xl font-semibold text-neutral-100">{company.name} Projects</h2>
             <p className="mt-1 text-neutral-400">{company.description}</p>
           </div>
         </div>
-        <button onClick={onCreateProject} className="btn-primary" style={{ backgroundColor: accentColor, color: "#ffffff" }}>
-          <span>+</span>
-          <span>New Project</span>
-        </button>
+
+        <div className="flex items-center gap-2">
+          <button onClick={onEditCompany} className="btn-ghost border border-neutral-700 px-4" title="Edit company details">
+            Edit Company
+          </button>
+          <button onClick={onCreateProject} className="btn-primary" style={{ backgroundColor: accentColor, color: "#ffffff" }}>
+            <span>+</span>
+            <span>New Project</span>
+          </button>
+        </div>
       </div>
 
       {projects.length === 0 ? (

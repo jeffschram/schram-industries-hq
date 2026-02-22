@@ -18,7 +18,10 @@ function hashString(input: string) {
   return Math.abs(hash);
 }
 
-export function getCompanyAccent(companyId: string) {
+export function getCompanyAccent(companyId: string, customAccentColor?: string) {
+  if (customAccentColor) {
+    return customAccentColor;
+  }
   const index = hashString(companyId) % COMPANY_ACCENT_PALETTE.length;
   return COMPANY_ACCENT_PALETTE[index];
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { toast } from "sonner";
+import { COMPANY_ACCENT_PALETTE } from "../lib/companyAccent";
 
 interface CreateCompanyModalProps {
   onClose: () => void;
@@ -12,6 +13,7 @@ export function CreateCompanyModal({ onClose }: CreateCompanyModalProps) {
   const [url, setUrl] = useState("");
   const [description, setDescription] = useState("");
   const [goals, setGoals] = useState<string[]>([""]);
+  const [accentColor, setAccentColor] = useState<string>(COMPANY_ACCENT_PALETTE[0]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const createCompany = useMutation(api.companies.create);
@@ -28,6 +30,7 @@ export function CreateCompanyModal({ onClose }: CreateCompanyModalProps) {
         url: url.trim() || undefined,
         description: description.trim(),
         goals: filteredGoals,
+        accentColor,
       });
       toast.success("Company created successfully!");
       onClose();
@@ -93,6 +96,31 @@ export function CreateCompanyModal({ onClose }: CreateCompanyModalProps) {
               placeholder="Brief description of the company..."
               required
             />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-medium text-neutral-300">Accent Color</label>
+            <div className="flex items-center gap-3">
+              <input
+                type="color"
+                value={accentColor}
+                onChange={(e) => setAccentColor(e.target.value)}
+                className="h-10 w-14 cursor-pointer rounded border border-neutral-700 bg-transparent"
+              />
+              <div className="flex flex-wrap gap-2">
+                {COMPANY_ACCENT_PALETTE.map((color) => (
+                  <button
+                    key={color}
+                    type="button"
+                    onClick={() => setAccentColor(color)}
+                    className={`h-5 w-5 rounded-full border ${accentColor === color ? "border-neutral-100" : "border-neutral-700"}`}
+                    style={{ backgroundColor: color }}
+                    aria-label={`Use accent ${color}`}
+                    title={color}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
 
           <div>

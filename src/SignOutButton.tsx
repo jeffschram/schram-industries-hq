@@ -2,7 +2,14 @@
 import { useAuthActions } from "@convex-dev/auth/react";
 import { useConvexAuth } from "convex/react";
 
-export function SignOutButton() {
+import { ReactNode } from "react";
+
+interface SignOutButtonProps {
+  className?: string;
+  children?: ReactNode;
+}
+
+export function SignOutButton({ className, children }: SignOutButtonProps) {
   const { isAuthenticated } = useConvexAuth();
   const { signOut } = useAuthActions();
 
@@ -11,8 +18,8 @@ export function SignOutButton() {
   }
 
   return (
-    <button className="btn-ghost border border-neutral-700" onClick={() => void signOut()}>
-      Sign out
+    <button className={className ?? "btn-ghost border border-neutral-700"} onClick={() => void signOut()}>
+      {children ?? "Sign out"}
     </button>
   );
 }

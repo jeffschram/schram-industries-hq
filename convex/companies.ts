@@ -28,6 +28,7 @@ export const create = mutation({
     url: v.optional(v.string()),
     description: v.string(),
     goals: v.array(v.string()),
+    accentColor: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const userId = await requireUser(ctx);
@@ -57,6 +58,7 @@ export const update = mutation({
     url: v.optional(v.string()),
     description: v.optional(v.string()),
     goals: v.optional(v.array(v.string())),
+    accentColor: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const { userId } = await requireCompanyOwner(ctx, args.id);

@@ -8,6 +8,7 @@ const applicationTables = {
     url: v.optional(v.string()),
     description: v.string(),
     goals: v.array(v.string()),
+    accentColor: v.optional(v.string()),
     createdBy: v.id("users"),
   }).index("by_created_by", ["createdBy"]),
 
@@ -19,6 +20,30 @@ const applicationTables = {
     companyId: v.id("companies"),
     createdBy: v.id("users"),
   }).index("by_company", ["companyId"])
+    .index("by_created_by", ["createdBy"]),
+
+  strategies: defineTable({
+    companyId: v.id("companies"),
+    title: v.string(),
+    description: v.string(),
+    status: v.union(v.literal("active"), v.literal("paused"), v.literal("completed")),
+    horizon: v.optional(v.string()),
+    createdBy: v.id("users"),
+  }).index("by_company", ["companyId"])
+    .index("by_created_by", ["createdBy"]),
+
+  kpis: defineTable({
+    companyId: v.id("companies"),
+    strategyId: v.optional(v.id("strategies")),
+    name: v.string(),
+    description: v.optional(v.string()),
+    unit: v.string(),
+    cadence: v.union(v.literal("weekly"), v.literal("monthly"), v.literal("quarterly")),
+    target: v.number(),
+    current: v.number(),
+    createdBy: v.id("users"),
+  }).index("by_company", ["companyId"])
+    .index("by_strategy", ["strategyId"])
     .index("by_created_by", ["createdBy"]),
 
   tasks: defineTable({
@@ -49,7 +74,7 @@ const applicationTables = {
   activityLogs: defineTable({
     actorId: v.optional(v.id("users")),
     source: v.union(v.literal("user"), v.literal("agent"), v.literal("system")),
-    entityType: v.union(v.literal("company"), v.literal("project"), v.literal("task")),
+    entityType: v.union(v.literal("company"), v.literal("project"), v.literal("strategy"), v.literal("kpi"), v.literal("task")),
     entityId: v.string(),
     action: v.union(v.literal("create"), v.literal("update"), v.literal("delete"), v.literal("state_change")),
     summary: v.string(),

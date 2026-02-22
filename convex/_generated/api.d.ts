@@ -12,11 +12,14 @@ import type * as activity from "../activity.js";
 import type * as agent from "../agent.js";
 import type * as auth from "../auth.js";
 import type * as companies from "../companies.js";
+import type * as dashboard from "../dashboard.js";
 import type * as http from "../http.js";
+import type * as kpis from "../kpis.js";
 import type * as mcp from "../mcp.js";
 import type * as permissions from "../permissions.js";
 import type * as projects from "../projects.js";
 import type * as router from "../router.js";
+import type * as strategies from "../strategies.js";
 import type * as tasks from "../tasks.js";
 
 import type {
@@ -30,11 +33,14 @@ declare const fullApi: ApiFromModules<{
   agent: typeof agent;
   auth: typeof auth;
   companies: typeof companies;
+  dashboard: typeof dashboard;
   http: typeof http;
+  kpis: typeof kpis;
   mcp: typeof mcp;
   permissions: typeof permissions;
   projects: typeof projects;
   router: typeof router;
+  strategies: typeof strategies;
   tasks: typeof tasks;
 }>;
 

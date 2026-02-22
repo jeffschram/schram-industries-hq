@@ -100,9 +100,7 @@ export function TaskBoard({ tasks, project, accentColor, onCreateTask, onBack }:
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center space-x-4">
-          <button onClick={onBack} className="btn-ghost">
-            ← Back
-          </button>
+          
           <div>
             <h2 className="text-3xl font-semibold text-neutral-100">{project.name}</h2>
             <p className="mt-1 text-neutral-400">{project.description}</p>

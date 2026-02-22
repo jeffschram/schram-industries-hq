@@ -44,7 +44,7 @@ export async function writeAuditLog(
   input: {
     actorId?: Id<"users">;
     source: "user" | "agent" | "system";
-    entityType: "company" | "project" | "task";
+    entityType: "company" | "project" | "strategy" | "kpi" | "task";
     entityId: string;
     action: "create" | "update" | "delete" | "state_change";
     summary: string;
